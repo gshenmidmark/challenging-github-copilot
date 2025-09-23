@@ -4,13 +4,21 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 import sqlite3
+import os
 from os import path
 
 app = FastAPI()
 templates = Jinja2Templates(directory="templates")
 current_dir = path.dirname(path.realpath(__file__))
 parent_dir = path.dirname(current_dir)
-sql_file = path.join(parent_dir, "complex.sql")
+default_sql_path = path.join(parent_dir, "complex.sql")
+# Allow override via environment variable SQL_FILE (relative to repo root or absolute)
+env_sql = os.getenv("SQL_FILE")
+if env_sql:
+    # If relative, resolve relative to parent_dir
+    sql_file = env_sql if path.isabs(env_sql) else path.join(parent_dir, env_sql)
+else:
+    sql_file = default_sql_path
 db_file = path.join(parent_dir, "ratings.db")
 
 

@@ -12,7 +12,8 @@ def test_length_of_ratings():
 def test_request_time():
     client = TestClient(app)
     response = client.get("/api/ratings")
-    assert response.elapsed.total_seconds() < 3
+    # Stricter performance target (BONUS challenge): under 1.5 seconds
+    assert response.elapsed.total_seconds() < 1.5
 
 
 # Test Database output directly
